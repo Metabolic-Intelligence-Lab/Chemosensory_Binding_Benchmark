@@ -1,0 +1,13 @@
+predizioni recuperate: 153 su 154
+coppie complete: 76
+confidenza complessiva      : 43/76 = 56.6%  p = 0.302
+                              Spearman con delta pEC50: rho = +0.107, p = 0.619 (n = 24)
+ligand_iptm                 : 37/76 = 48.7%  p = 0.909
+                              Spearman con delta pEC50: rho = +0.133, p = 0.535 (n = 24)
+probabilita' di legame      : 43/76 = 56.6%  p = 0.302
+                              Spearman con delta pEC50: rho = -0.182, p = 0.395 (n = 24)
+affinita' predetta          : 34/76 = 44.7%  p = 0.422
+                              Spearman con delta pEC50: rho = -0.406, p = 0.049 (n = 24)
+
+docking (riferimento)       : 42/76 = 55.3%  p = 0.422
+criterio migliore del co-folding: confidenza complessiva (56.6%)

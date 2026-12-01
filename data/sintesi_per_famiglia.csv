@@ -1,0 +1,5 @@
+famiglia,n_righe,distanza_spettrale_mediana_1-cos,similarita_forma_mediana_Tanimoto,favorisce_sterica,favorisce_vibrazionale,compatibile_con_entrambe,non_discriminante_o_contestato
+ENANTIOMERS,109,0.0,0.789,60,0,22,27
+ISOSTERES,71,0.3465,0.736,4,11,24,32
+DEUTERATED_ISOTOPOLOGUES,13,0.3189,1.0,4,2,1,6
+METAL_THIOL,5,0.0,1.0,0,0,0,5

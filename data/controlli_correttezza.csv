@@ -1,0 +1,8 @@
+controllo,risultato
+Ri-diagonalizzazione dell Hessiana xTB vs frequenze xTB (78 molecole),max |dnu| = 0.0073 cm-1; media 0.00260 cm-1
+Frequenze immaginarie,"0 modi sotto -10 cm-1 su 6069; unico valore negativo -5.39 cm-1 (torsione metilica del 1-metil-4-(prop-1-en-2-il)benzene (p-cimenene, SMILES C=C(C)c1ccc(C)cc1))"
+Intensita IR da gradiente del dipolo (differenze finite) vs intensita xTB,R2 da 0.9992 a 1.0000 su 7 molecole; fattore di scala 1.758-1.782 x10^6
+Enantiomeri: descrittori CIP opposti,12/12 coppie con tutti gli stereocentri invertiti e stereochimica di legame identica; i CIP 3D dell immagine speculare di A coincidono con quelli di B in 12/12
+"Enantiomeri: isospettralita (A vs immagine speculare di A, ricalcolata con xTB)","1-cos <= 1.425e-05 su tutte e 12 le coppie (massimo: plus_dihydrocarveol / minus_dihydrocarveol), con 8/12 sotto 1e-8 e mediana 5.06e-11. Dal calcolo xtb, non rigenerabile da questi file: max |dnu| = 0 esatto in 7/12 e un solo scarto rilevante (22.1 cm-1) su un modo torsionale a 43 cm-1 del diidrocarveolo, imputabile al rumore dell Hessiana numerica sui modi molli"
+Enantiomeri: artefatto conformazionale,"ottimizzando i due membri indipendentemente 1-cos arriva a 0.108 (citronellolo): differenza di conformero, non di chiralita"
+Deuterati: spostamento delle bande C-H verso ~2200 cm-1,"escluso MTMT (la cui finestra 2000-3200 e dominata dallo stretching S-H non sostituito): rapporto fra centroidi C-H e C-D da 1.314 a 1.365; rapporto medio sui modi dominati da H da 1.342 a 1.369. Riferimento biatomico C-H/C-D = 1.363, limite sqrt(2) = 1.414. Per MTMT-d5 il rapporto sui modi alti e 1.334"

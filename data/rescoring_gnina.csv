@@ -1,0 +1,8 @@
+funzione,ridocking,ridocking_pct,incrociato,incrociato_pct,AlphaFold,AlphaFold_pct
+Vina,11/48,22.9,3/720,0.4,0/6,0.0
+Vinardo,8/48,16.7,14/720,1.9,0/6,0.0
+AutoDock4,5/48,10.4,4/720,0.6,0/6,0.0
+dkoes,5/48,10.4,8/720,1.1,0/6,0.0
+dkoes rapido,3/48,6.2,8/720,1.1,0/6,0.0
+gnina CNNscore,15/48,31.2,46/720,6.4,0/6,0.0
+gnina CNNaffinity,11/48,22.9,21/720,2.9,0/6,0.0

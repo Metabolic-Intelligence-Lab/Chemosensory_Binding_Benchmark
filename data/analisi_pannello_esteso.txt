@@ -1,0 +1,36 @@
+PANNELLO ESTESO  n = 51
+  rango 1 < 2 A    : 28/51 = 54.9%  (IC95 Wilson 41.4-67.7)
+  rango 1 < 2,5 A  : 29/51 = 56.9%  (IC95 43.3-69.5)
+  migliore di 5 < 2 A: 30/51 = 58.8%  (IC95 45.2-71.2)
+  RMSD mediano     : 1.65 A
+
+PER FAMIGLIA
+  OR insetto (ionotropico, non-GPCR)      1/ 6 =  16.7%  (IC95 3-56)  mediana 5.44 A
+  OR vertebrato/consenso (GPCR)           4/15 =  26.7%  (IC95 11-52)  mediana 3.19 A
+  TAAR (GPCR)                            23/30 =  76.7%  (IC95 59-88)  mediana 1.41 A
+
+TEST DI MEMORIZZAZIONE (split temporale al 2025-01-01)
+  pre-2025 : 16/25 = 64.0%  mediana 1.56 A
+  post-2025: 12/26 = 46.2%  mediana 2.65 A
+  Fisher esatto: OR = 2.07, p = 0.264
+  Mann-Whitney sugli RMSD: U = 263, p = 0.247
+  potenza per un calo di 20 punti: 24%
+  potenza per un calo di 30 punti: 50%
+  potenza per un calo di 40 punti: 82%
+
+REGRESSIONE LOGISTICA: successo ~ periodo + famiglia + atomi pesanti
+                         Coef.  Std.Err.      z  P>|z|  [0.025  0.975]
+Intercept                2.223     1.904  1.167  0.243  -1.509   5.956
+C(fam)[T.OR vertebrato]  0.161     1.358  0.118  0.906  -2.501   2.823
+C(fam)[T.TAAR]           2.157     1.287  1.676  0.094  -0.365   4.680
+post2025                 0.360     0.778  0.462  0.644  -1.165   1.884
+n_atomi_pesanti         -0.317     0.135 -2.355  0.019  -0.581  -0.053
+  OR periodo post-2025 (aggiustato): 1.43  IC95 0.31-6.58  p = 0.644
+
+CALIBRAZIONE DELLA CONFIDENZA
+  confidence_score   vs RMSD: rho = -0.560, p = 0.0000  (n = 51)
+  ligand_iptm        vs RMSD: rho = -0.653, p = 0.0000  (n = 51)
+
+DIMENSIONE DEL LIGANDO
+  atomi pesanti vs RMSD: rho = +0.563, p = 0.0000
+  atomi pesanti: pre-2025 mediana 10, post-2025 12

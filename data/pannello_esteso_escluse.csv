@@ -1,0 +1,19 @@
+pdb_id,motivo,recettore,ligandi_codici
+8Z9Z,nessun ligando con contatti sufficienti (max 0),Odorant receptor,PC1
+9WPF,nessun ligando con contatti sufficienti (max 0),Odorant receptor,PC1
+9VQR,nessun ligando con contatti sufficienti (max 3),Odorant receptor 67d; Odorant receptor coreceptor,A1ETA
+9VQV,nessun ligando con contatti sufficienti (max 1),odorant receptor 67d-like in Drosophila bipectinata; odorant receptor coreceptor in Drosophila bipectinata,A1ETA
+8JLJ,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),UJF
+8JLK,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),UJL
+8JLN,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),UJF
+8JLO,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),UJL
+8JLP,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),UJU
+8JLQ,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),G3C
+8JLR,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),VRK
+8JSO,nessun ligando con contatti sufficienti (max 0),Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),1WE
+8UHB,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),WV8
+8ZSJ,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),CLR
+8ZSP,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),7LD
+8ZSS,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),A1D8X
+8ZSV,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),A1D8X
+9JKQ,nessuna catena candidata >=200 aa,Trace amine-associated receptor 1 (costrutto di fusione bRIL/B2AR),B40

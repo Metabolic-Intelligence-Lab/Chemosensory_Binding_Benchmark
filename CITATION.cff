@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite the paper."
+authors:
+  - family-names: Maulucci
+    given-names: Giuseppe
+    orcid: "https://orcid.org/0000-0002-2154-319X"
+    affiliation: "Università Cattolica del Sacro Cuore, Rome, Italy"
+title: "Where it binds and whether it binds: two distinct prediction tasks in protein–ligand modelling, tested on chemosensory receptors"
+year: 2026

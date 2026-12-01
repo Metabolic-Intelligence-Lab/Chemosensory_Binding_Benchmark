@@ -1,0 +1,7 @@
+sistema,recettore,catene_laterali_flessibili,n_pose,score_pose1_kcal_mol,RMSD_pose1_A,RMSD_min_top5_A,RMSD_min_tutte_A,successo_<2A_in_pose1
+OR51E2 cryo-EM 8F76 + propionato,sperimentale,no,12,-3.12,1.45,0.54,0.54,True
+OR51E2 cryo-EM 8F76 + acido propionico,sperimentale,no,13,-3.77,0.5,0.5,0.5,True
+OR51E2 AlphaFold + propionato,AlphaFold,no,19,-2.83,4.12,4.12,3.57,False
+OR51E2 AlphaFold + propionato,AlphaFold,si (4 A),13,-2.93,4.12,2.74,2.2,False
+OR51E2 AlphaFold + acido propionico,AlphaFold,si (4 A),17,-3.35,4.84,2.42,2.42,False
+OR52c cryo-EM 8HTI + ottanoato,sperimentale,no,19,-5.23,2.98,1.66,1.42,False

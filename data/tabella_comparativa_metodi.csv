@@ -1,0 +1,22 @@
+compito,metodo,n,metrica,risultato,protocollo
+posa,docking nella struttura sperimentale propria,16.0,RMSD rango 1 < 2 Å,4/16 = 25.0%,"smina/Vina, scatola 20 Å, 3 semi, rango 1 della singola esecuzione"
+posa,docking nella struttura sperimentale propria (tetto),16.0,almeno una posa < 2 Å in lista,13/16 = 81.2%,"stesse esecuzioni, minimo su tutte le pose generate"
+posa,docking incrociato in un omologo sperimentale,240.0,RMSD rango 1 < 2 Å,3/240 = 1.2%,ogni odorante in ogni altra struttura del pannello
+posa,docking nel modello AlphaFold del recettore stesso,4.0,RMSD rango 1 < 2 Å,0/4 = 0.0%,pLDDT della tasca 85.8-93.2
+posa,"co-folding Boltz-2, pannello pilota (soli OR)",16.0,RMSD rango 1 < 2 Å,5/16 = 31.2%,"5 campioni, 3 ricicli, dalla sola sequenza"
+posa,"co-folding Boltz-2, solo OR di vertebrato",15.0,RMSD rango 1 < 2 Å,4/15 = 26.7%,"pannello esteso, stessi parametri"
+posa,"co-folding Boltz-2, pannello chemosensoriale completo",51.0,RMSD rango 1 < 2 Å,28/51 = 54.9%,include 30 TAAR con ligandi piccoli
+posa,rescoring delle stesse pose con Vinardo,16.0,RMSD rango 1 < 2 Å,3/16 = 18.8%,nessuna nuova generazione di pose
+posa,rescoring delle stesse pose con AutoDock4,16.0,RMSD rango 1 < 2 Å,2/16 = 12.5%,nessuna nuova generazione di pose
+posa,rescoring delle stesse pose con dkoes,16.0,RMSD rango 1 < 2 Å,2/16 = 12.5%,nessuna nuova generazione di pose
+posa,rescoring delle stesse pose con dkoes rapido,16.0,RMSD rango 1 < 2 Å,1/16 = 6.2%,nessuna nuova generazione di pose
+discriminazione,"docking, controlli validati e appaiati",20.0,AUROC per recettore,mediana 0.536,"appaiamento entro 20 Da e 0,7 logP; nessuno significativo dopo FDR"
+discriminazione,"docking, senza appaiamento (per confronto)",30.0,AUROC per recettore,mediana 0.605,"misura in parte massa e lipofilia, non il recettore"
+discriminazione,"random forest su fingerprint, split casuale",20.0,AUROC per recettore,mediana 0.613,"Morgan raggio 2, 2048 bit"
+discriminazione,"random forest su fingerprint, split per scaffold",20.0,AUROC per recettore,mediana 0.591,"scaffold di Murcko; calo significativo rispetto allo split casuale (p = 0,029)"
+discriminazione,testa di affinita' di Boltz-2,,AUROC per recettore,in corso di calcolo,"167 coppie appaiate su 6 recettori, stesse partizioni"
+chiralita',"docking, differenza di punteggio",77.0,enantiomero attivo individuato,43/77 = 55.8%,"5 semi, rumore fra semi 0,006 kcal/mol; p = 0,36"
+chiralita',"co-folding Boltz-2, confidenza complessiva",76.0,enantiomero attivo individuato,43/76 = 56.6%,p = 0.302; nessun criterio significativo dopo correzione
+chiralita',"co-folding Boltz-2, ligand_iptm",76.0,enantiomero attivo individuato,37/76 = 48.7%,p = 0.909; nessun criterio significativo dopo correzione
+chiralita',"co-folding Boltz-2, probabilita' di legame",76.0,enantiomero attivo individuato,43/76 = 56.6%,p = 0.302; nessun criterio significativo dopo correzione
+chiralita',"co-folding Boltz-2, affinita' predetta",76.0,enantiomero attivo individuato,34/76 = 44.7%,p = 0.422; nessun criterio significativo dopo correzione

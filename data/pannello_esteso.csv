@@ -1,0 +1,54 @@
+pdb_id,famiglia,specie,nome_catena,catena,lunghezza_aa,ligando,smiles,n_atomi_pesanti,n_contatti_5A,dist_min_A,risoluzione_A,data_rilascio,anno,periodo,nel_pilota
+8V3D,"OR insetto (ionotropico, non-GPCR)",Apocrypta bakeri,OR28,D,398.0,A1AFC,Cc1nc(C)c(C)s1,8.0,49.0,3.56,2.95,20240619,2024,pre2025,False
+8Z9A,"OR insetto (ionotropico, non-GPCR)",Acyrthosiphon pisum,"Odorant receptor, ApisOR5",D,367.0,SOU,CC(=O)OC/C=C(\C)CCC=C(C)C,14.0,66.0,3.05,3.0,20240619,2024,pre2025,False
+9VQP,"OR insetto (ionotropico, non-GPCR)",Drosophila melanogaster,Odorant receptor 67d,A,402.0,VA,CCCCCC/C=C\CCCCCCCCCCOC(C)=O,22.0,109.0,2.94,2.9,20260708,2026,post2025,False
+9VQT,"OR insetto (ionotropico, non-GPCR)",Drosophila bipectinata,odorant receptor 67d-like in Drosophila bipectinata,A,395.0,VA,CCCCCC/C=C\CCCCCCCCCCOC(C)=O,22.0,111.0,2.89,3.3,20260701,2026,post2025,False
+9WPE,"OR insetto (ionotropico, non-GPCR)",Acyrthosiphon pisum,Odorant receptor,A,445.0,A1EX6,CC1=COC(=O)[C@H]2[C@@H]1CC[C@@H]2C,12.0,58.0,1.84,3.1,20260826,2026,post2025,False
+9WPG,"OR insetto (ionotropico, non-GPCR)",Acyrthosiphon pisum,Odorant receptor,A,445.0,A1EX6,CC1=COC(=O)[C@H]2[C@@H]1CC[C@@H]2C,12.0,56.0,3.09,3.3,20260902,2026,post2025,False
+8F76,OR vertebrato/consenso (GPCR),Homo sapiens,Olfactory receptor 51E2,A,322.0,PPI,CCC(=O)O,5.0,45.0,2.4,3.1,20230322,2023,pre2025,True
+8HTI,OR vertebrato/consenso (GPCR),Homo sapiens,Consensus Olfactory Receptor OR52c,R,315.0,OCA,CCCCCCCC(=O)O,10.0,49.0,2.84,2.97,20231220,2023,pre2025,True
+8UXY,OR vertebrato/consenso (GPCR),synthetic construct,consOR1,A,313.0,XUQ,CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O,11.0,46.0,3.38,3.3,20241030,2024,pre2025,True
+8UY0,OR vertebrato/consenso (GPCR),synthetic construct,consOR2,A,313.0,0WU,C=C(C)[C@H]1CC=C(C)C(=O)C1,11.0,51.0,3.49,3.2,20241030,2024,pre2025,True
+8UYQ,OR vertebrato/consenso (GPCR),synthetic construct,consOR4,A,313.0,XVT,C[C@@H]1NCCS1,6.0,35.0,3.48,3.5,20241030,2024,pre2025,True
+9LDV,OR vertebrato/consenso (GPCR),synthetic construct,consOR6,R,312.0,A1EJQ,CCOC(=O)[C@@H]1O[C@@]1(C)c1ccccc1,15.0,54.0,3.24,2.78,20260128,2026,post2025,True
+9LDW,OR vertebrato/consenso (GPCR),synthetic construct,consOR6,R,312.0,A1EJG,CCCCCC/C(C=O)=C\c1ccccc1,16.0,78.0,3.11,2.62,20260128,2026,post2025,True
+9LDX,OR vertebrato/consenso (GPCR),synthetic construct,consOR6,R,312.0,BZQ,O=C(c1ccccc1)c1ccccc1,14.0,49.0,3.32,2.83,20260128,2026,post2025,True
+9LDZ,OR vertebrato/consenso (GPCR),synthetic construct,consOR6,R,312.0,A1EJQ,CCOC(=O)[C@@H]1O[C@@]1(C)c1ccccc1,15.0,56.0,3.05,3.17,20260128,2026,post2025,True
+9LE0,OR vertebrato/consenso (GPCR),synthetic construct,bmOR6A2,R,312.0,OYA,CCCCCCCC=O,8.0,57.0,1.27,2.54,20260128,2026,post2025,True
+9LE1,OR vertebrato/consenso (GPCR),synthetic construct,bmOR6A2,R,312.0,A1FG3,CCCCCCCCC=O,9.0,48.0,1.27,3.3,20260128,2026,post2025,True
+9LE2,OR vertebrato/consenso (GPCR),synthetic construct,bmOR6A2,R,312.0,A1EJH,CCCCCCC/C=C/C=O,10.0,51.0,1.27,3.33,20260128,2026,post2025,True
+9LKB,OR vertebrato/consenso (GPCR),Mus musculus,Olfactory receptor,R,317.0,A1EKK,CCCCC/C=C/C=C/[C@@H](CCCCCCCC(=O)OC)OC,23.0,31.0,2.55,3.7,20260121,2026,post2025,True
+9LKD,OR vertebrato/consenso (GPCR),Mus musculus,Olfactory receptor,R,317.0,A1EKK,CCCCC/C=C/C=C/[C@@H](CCCCCCCC(=O)OC)OC,23.0,34.0,2.65,3.6,20260121,2026,post2025,True
+9W45,OR vertebrato/consenso (GPCR),Mus musculus,Olfactory receptor,R,312.0,A1MBB,COC(=O)/C=C/c1ccccc1,12.0,48.0,2.99,3.2,20260304,2026,post2025,True
+9WG4,OR vertebrato/consenso (GPCR),Homo sapiens,Pocket engineered human consensus OR52 (OR52cs),R,315.0,A1MBN,CCC[C@@](C)(O)CC(=O)O,10.0,51.0,2.26,3.29,20260617,2026,post2025,True
+8ITF,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 9,R,348.0,8IA,CN(C)C1CCCCC1,9.0,40.0,2.85,3.46,20230531,2023,pre2025,False
+8IW4,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 9,R,348.0,SPD,NCCCCNCCCN,10.0,45.0,2.58,3.49,20230531,2023,pre2025,False
+8IW7,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 9,R,348.0,PEA,[NH3+]CCc1ccccc1,9.0,35.0,3.07,2.97,20230531,2023,pre2025,False
+8IWE,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 9,R,348.0,SPD,NCCCCNCCCN,10.0,45.0,2.58,3.4,20230531,2023,pre2025,False
+8IWM,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 9,R,348.0,PEA,[NH3+]CCc1ccccc1,9.0,35.0,3.07,3.17,20230531,2023,pre2025,False
+8PM2,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 7f,R,365.0,8IA,CN(C)C1CCCCC1,9.0,47.0,3.03,2.92,20230809,2023,pre2025,False
+8W87,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,B40,CN[C@@H](C)Cc1ccccc1,11.0,51.0,3.33,2.8,20231122,2023,pre2025,False
+8W88,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,UJL,CNC[C@@H]1OCCc2ccsc21,12.0,54.0,2.29,2.6,20231122,2023,pre2025,False
+8W89,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,PEA,[NH3+]CCc1ccccc1,9.0,46.0,2.98,3.0,20231122,2023,pre2025,False
+8W8A,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,T5U,[H]/N=C1/N[C@@H](C[C@H](CC)c2ccccc2)CO1,16.0,66.0,2.84,2.8,20231122,2023,pre2025,False
+8WC3,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,UJL,CNC[C@@H]1OCCc2ccsc21,12.0,51.0,3.33,3.0,20231227,2023,pre2025,False
+8WC4,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,VMT,NCCc1ccc(Br)cc1,10.0,41.0,2.96,3.1,20231227,2023,pre2025,False
+8WC5,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,TMA,C[N+](C)(C)C,4.0,29.0,2.15,3.3,20231227,2023,pre2025,False
+8WC6,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,PEA,[NH3+]CCc1ccccc1,9.0,35.0,3.1,3.2,20231227,2023,pre2025,False
+8WC7,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,VMK,NCCc1ccc(-c2cccc(F)c2)cc1,16.0,50.0,2.41,3.1,20231227,2023,pre2025,False
+8WC8,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,VMT,NCCc1ccc(Br)cc1,10.0,49.0,2.99,2.9,20231227,2023,pre2025,False
+8WC9,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,VMT,NCCc1ccc(Br)cc1,10.0,48.0,3.18,3.2,20231227,2023,pre2025,False
+8WCA,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,PEA,[NH3+]CCc1ccccc1,9.0,35.0,3.27,3.48,20231227,2023,pre2025,False
+8WCB,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,HAI,[NH3+]C1CCCCC1,7.0,28.0,3.27,3.1,20231227,2023,pre2025,False
+8WCC,TAAR (GPCR),Mus musculus,Trace amine-associated receptor 1,R,332.0,HAI,[NH3+]C1CCCCC1,7.0,31.0,3.02,3.04,20231227,2023,pre2025,False
+9M0X,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13d,R,341.0,AG2,[H]/N=C(\N)NCCCCN,9.0,50.0,2.53,2.71,20260304,2026,post2025,False
+9M0Z,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13d,R,341.0,N2P,NCCCCCN,7.0,42.0,2.38,2.74,20260304,2026,post2025,False
+9M1P,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13d,R,341.0,HSM,NCCc1c[nH]cn1,8.0,47.0,2.79,2.8,20260304,2026,post2025,False
+9M2O,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13d,R,341.0,PUT,NCCCCN,6.0,43.0,2.83,2.59,20260304,2026,post2025,False
+9M2S,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13c,R,341.0,N2P,NCCCCCN,7.0,35.0,2.78,2.78,20260304,2026,post2025,False
+9M3Q,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13c,R,341.0,SPD,NCCCCNCCCN,10.0,51.0,2.68,2.74,20260311,2026,post2025,False
+9M3S,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 13a,R,341.0,HSM,NCCc1c[nH]cn1,8.0,46.0,2.6,2.83,20260311,2026,post2025,False
+9M40,TAAR (GPCR),Danio rerio,Trace amine-associated receptor 13e,R,341.0,AG2,[H]/N=C(\N)NCCCCN,9.0,57.0,2.4,2.72,20260311,2026,post2025,False
+9VMG,TAAR (GPCR),(non annotata),Trace amine-associated receptor 12707.TAAR348,R,348.0,SPM,NCCCNCCCCNCCCN,14.0,68.0,2.53,2.82,20260513,2026,post2025,False
+9VZ2,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,A1EUB,c1ccc2c(c1)CCC[C@@H]2[C@H]1CCCN1,15.0,55.0,2.56,3.12,20260729,2026,post2025,False
+9VZ3,TAAR (GPCR),Homo sapiens,Trace amine-associated receptor 1,R,339.0,A1EUA,c1ccc([C@@H]2CNCCO2)cc1,12.0,48.0,2.68,3.14,20260729,2026,post2025,False
