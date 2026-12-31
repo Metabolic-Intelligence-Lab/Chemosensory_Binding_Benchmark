@@ -609,4 +609,48 @@ if _Chem is not None:
         round(stats.wilcoxon(_R.docking, _R.mw).pvalue, 3), 0.490, 0.0006)
     print("    ^ il docking non distingue meglio della sola massa molecolare.")
 
+# Gli spettri delle sei specie della S10, ricalcolati, contro le distanze depositate in
+# metriche_spettrali_coppie.csv. Le due colonne vengono da versioni diverse di xtb (6.7.1
+# per le metriche, 6.8.0 per gli spettri), quindi la tolleranza e' dichiarata e larga:
+# il controllo serve a dire che le due esecuzioni concordano, non che coincidano.
+print("=" * 70)
+print("18. SPETTRI DELLE SEI SPECIE (figura S10)")
+print("=" * 70)
+_SP = load("spettri_sei_specie.csv")
+_griglia = np.arange(0.0, 4000.0001, 1.0)
+
+
+def _allarga(_specie, _hwhm=10.0):
+    _g = _SP[_SP.specie == _specie]
+    _y = np.zeros_like(_griglia)
+    for _f, _i in zip(_g.frequenza_cm1.values, _g.intensita_km_mol.values):
+        _y += _i * _hwhm ** 2 / ((_griglia - _f) ** 2 + _hwhm ** 2)
+    return _y / _y.max()
+
+
+def _dcos(_a, _b):
+    _x, _y = _allarga(_a), _allarga(_b)
+    return 1.0 - float(np.sum(_x * _y)) / float(
+        np.sqrt(np.sum(_x * _x)) * np.sqrt(np.sum(_y * _y)))
+
+
+_MS = load("metriche_spettrali_coppie.csv").set_index(["id_a", "id_b"])
+chk("spettri: specie", _SP.specie.nunique(), 6, 0)
+chk("spettri: modi del carvone", int((_SP.specie == "r_carvone").sum()), 69, 0)
+chk("spettri: modi del muscone", int((_SP.specie == "l_muscone").sum()), 135, 0)
+chk("spettri: modi del muscone-d30", int((_SP.specie == "muscone_d30").sum()), 135, 0)
+chk("spettri: enantiomeri isospettrali (1-cos < 1e-8)",
+    _dcos("r_carvone", "plus_carvone") < 1e-8, True)
+chk("spettri: muscone contro d30, 1-cos",
+    round(_dcos("l_muscone", "muscone_d30"), 2), 0.86, 0.006)
+chk("spettri: citralva contro citrale, 1-cos",
+    round(_dcos("citralva", "citral"), 2), 0.53, 0.006)
+# Accordo fra il ricalcolo e le distanze depositate, che vengono da un'altra versione di xtb.
+for _a, _b in (("l_muscone", "muscone_d30"), ("citralva", "citral")):
+    _dep = float(_MS.loc[(_a, _b), "dcos_full_0_4000"])
+    chk(f"spettri: scarto dal valore depositato, {_a}/{_b}",
+        round(abs(_dcos(_a, _b) - _dep), 3), 0.0, 0.015)
+print("    ^ ricalcolati con xtb 6.8.0, le metriche depositate con 6.7.1: concordano")
+print("      entro 0,015 di 1-cos, e la coppia enantiomerica resta isospettrale.")
+
 riepilogo_controlli()

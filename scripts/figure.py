@@ -1502,19 +1502,108 @@ class NonRigenerabile(Exception):
     """La figura non si puo' ridisegnare dai file distribuiti."""
 
 
+HWHM = 10.0                       # semilarghezza delle lorentziane, cm-1
+GRIGLIA = np.arange(0.0, 4000.0001, 1.0)
+
+COPPIE_S10 = [
+    ("r_carvone", "plus_carvone", "ENANTIOMERS",
+     {"it": ("Enantiomeri: spettri coincidenti",
+             "(R)-carvone", "(S)-carvone (immagine speculare)"),
+      "en": ("Enantiomers: coincident spectra",
+             "(R)-carvone", "(S)-carvone (mirror image)")}, []),
+    ("l_muscone", "muscone_d30", "DEUTERATED_ISOTOPOLOGUES",
+     {"it": ("Isotopologhi: le bande C-H traslano a ~2200 cm$^{-1}$",
+             "muscone", "muscone-d30"),
+      "en": ("Isotopologues: the C-H bands move to ~2200 cm$^{-1}$",
+             "muscone", "muscone-d30")},
+     [(2000, 2350, {"it": "finestra C-D", "en": "C-D window"})]),
+    ("citralva", "citral", "ISOSTERES",
+     {"it": ("Isosteri nitrile/aldeide: bande C$\\equiv$N e C=O distinte",
+             "citralva (nitrile)", "citrale (aldeide)"),
+      "en": ("Nitrile/aldehyde isosteres: distinct C$\\equiv$N and C=O bands",
+             "citralva (nitrile)", "citral (aldehyde)")},
+     [(1630, 1800, {"it": "C=O", "en": "C=O"}),
+      (2150, 2350, {"it": "C$\\equiv$N", "en": "C$\\equiv$N"})]),
+]
+
+
+def spettro_allargato(S, specie):
+    """Spettro IR allargato con lorentziane di semilarghezza HWHM, sulla griglia 0-4000."""
+    g = S[S.specie == specie]
+    if g.empty:
+        raise NonRigenerabile(
+            f"la specie {specie} non e' in spettri_sei_specie.csv. Il file si rigenera con "
+            "Scripts/spettri_xtb.py, che ha bisogno dell'eseguibile xtb.")
+    y = np.zeros_like(GRIGLIA)
+    for f, i in zip(g.frequenza_cm1.values, g.intensita_km_mol.values):
+        y += i * HWHM ** 2 / ((GRIGLIA - f) ** 2 + HWHM ** 2)
+    return y
+
+
+def distanza_coseno(S, a, b):
+    """1 - coseno fra i due spettri allargati, sull'intervallo 0-4000 cm-1."""
+    x, y = spettro_allargato(S, a), spettro_allargato(S, b)
+    # normalizzate prima del prodotto: il coseno non cambia e si evita che le intensita'
+    # in km/mol, moltiplicate per la lorentziana, saturino il prodotto scalare
+    x, y = x / x.max(), y / y.max()
+    # np.sum invece di @: su alcune BLAS il prodotto scalare alza bandiere di
+    # virgola mobile spurie su array lunghi, pur restituendo il valore giusto
+    num = float(np.sum(x * y))
+    return 1.0 - num / float(np.sqrt(np.sum(x * x)) * np.sqrt(np.sum(y * y)))
+
+
 def figuraS10(D, lingua="it"):
-    raise NonRigenerabile(
-        "S10 non e' rigenerabile dai file distribuiti. La figura disegna sei spettri IR "
-        "armonici GFN2-xTB, allargati con lorentziane HWHM 10 cm-1, un conformero per "
-        "specie. In Data/ ci sono solo le metriche derivate (metriche_spettrali_coppie.csv: "
-        "coseno, EMD, frazioni di intensita'), non frequenze ne' intensita'. Lo dice gia' "
-        "Scripts/controlli_spettrali.py nel suo perimetro. I tre valori nei titoli si "
-        "verificano invece dalle metriche: 1-cos = 4,29e-10 (carvone), 0,847 (muscone / "
-        "muscone-d30), 0,530 (citralva / citrale). Per rifare la figura servono i file xtb "
-        "(g98.out o hessian) delle sei specie.")
+    S = load(D, "spettri_sei_specie.csv")
 
+    T = {"it": {"sopra": "GFN2-xTB armonico, lorentziane HWHM 10 cm$^{-1}$; "
+                         "un conformero per specie",
+                "y": "intensit\u00e0 IR normalizzata (membro B ribaltato in basso)",
+                "x": "numero d'onda (cm$^{-1}$)"},
+         "en": {"sopra": "harmonic GFN2-xTB, Lorentzians HWHM 10 cm$^{-1}$; "
+                         "one conformer per species",
+                "y": "normalised IR intensity (member B flipped downwards)",
+                "x": "wavenumber (cm$^{-1}$)"}}[lingua]
 
-# -------------------------------------------------------------- dispatcher
+    fig = plt.figure(figsize=(12.6, 13.0), dpi=170)
+    gs = GridSpec(3, 1, figure=fig, left=0.155, right=0.985, top=0.925,
+                  bottom=0.062, hspace=0.33)
+    fig.text(0.017, 0.972, T["sopra"], fontsize=13, color=GRIGIO)
+
+    for k, (a, b, _fam, testi, bande) in enumerate(COPPIE_S10):
+        ax = fig.add_subplot(gs[k, 0])
+        titolo, eta, etb = testi[lingua]
+        for x0, x1, nome in bande:
+            ax.axvspan(x0, x1, color="#F0F0F0", zorder=0)
+            ax.text((x0 + x1) / 2, 1.22, nome[lingua], ha="center", va="top",
+                    fontsize=11.5, color=GRIGIO)
+        ya = spettro_allargato(S, a)
+        yb = spettro_allargato(S, b)
+        ax.axhline(0, color=GRIGIO, lw=1.0, zorder=1)
+        ax.plot(GRIGLIA, ya / ya.max(), color=BLU_NOTTE, lw=1.7, zorder=3)
+        ax.plot(GRIGLIA, -yb / yb.max(), color=ARANCIO_SCURO, lw=1.7, zorder=3)
+        ax.text(0.995, 0.90, eta, transform=ax.transAxes, ha="right",
+                color=BLU_NOTTE, fontsize=13.5)
+        ax.text(0.995, 0.08, etb, transform=ax.transAxes, ha="right",
+                color=ARANCIO_SCURO, fontsize=13.5)
+        d = distanza_coseno(S, a, b)
+        valore = f"{d:.0e}".replace("e-", r" \times 10^{-") + "}"
+        etichetta = ("$1-\\cos$ = $" + valore + "$") if d < 1e-3 else \
+                    ("1-cos = " + num(d, lingua, 2))
+        ax.set_title(f"{titolo} ({etichetta})", fontsize=14.5, loc="left", pad=12)
+        ax.set_xlim(0, 4000)
+        ax.set_ylim(-1.33, 1.33)
+        ax.set_yticks([-1, 0, 1])
+        ax.set_yticklabels(["1", "0", "1"], fontsize=12)
+        ax.tick_params(axis="x", labelsize=12)
+        if k < 2:
+            ax.set_xticklabels([])
+        pulisci(ax)
+        lettera(fig, 0.012, 0.945 - 0.305 * k, "abc"[k])
+
+    fig.axes[-1].set_xlabel(T["x"], fontsize=13.5)
+    fig.text(0.072, 0.50, T["y"], rotation=90, va="center", fontsize=13.5)
+    return fig
+
 
 FIGURE = {}
 BILINGUE = set()
