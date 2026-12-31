@@ -4,9 +4,7 @@ type: dataset
 title: "Where it binds and whether it binds: two distinct prediction tasks in protein-ligand modelling, tested on chemosensory receptors"
 version: 1.0.0
 date-released: 2026-12-31
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 repository-code: "https://github.com/Metabolic-Intelligence-Lab/Chemosensory_Binding_Benchmark"
 abstract: >-
   Tables, figures and analysis scripts behind a benchmark that separates pose
@@ -14,7 +12,9 @@ abstract: >-
   receptor-ligand complexes. The deposit carries the data behind every figure and
   every number in the paper; verifica_numeri.py recomputes 139 of the reported
   values from these tables and reports agreement for each, and figure.py redraws
-  every figure from the same tables.
+  every figure from the same tables. The scripts are released under the MIT
+  licence and the data tables under CC-BY-4.0; LICENSE and LICENSE-DATA in the
+  archive carry the two texts.
 keywords:
   - molecular docking
   - co-folding
