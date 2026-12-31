@@ -1,9 +1,31 @@
 cff-version: 1.2.0
 message: "If you use these data or scripts, please cite the paper."
+type: dataset
+title: "Where it binds and whether it binds: two distinct prediction tasks in protein-ligand modelling, tested on chemosensory receptors"
+version: 1.0.0
+date-released: 2026-12-31
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/Metabolic-Intelligence-Lab/Chemosensory_Binding_Benchmark"
+abstract: >-
+  Tables, figures and analysis scripts behind a benchmark that separates pose
+  placement from binder/non-binder discrimination on 91 chemosensory
+  receptor-ligand complexes. The deposit carries the data behind every figure and
+  every number in the paper; verifica_numeri.py recomputes 139 of the reported
+  values from these tables and reports agreement for each, and figure.py redraws
+  every figure from the same tables.
+keywords:
+  - molecular docking
+  - co-folding
+  - olfactory receptors
+  - taste receptors
+  - benchmark
+  - reproducibility
+  - virtual screening
+  - AUROC
 authors:
   - family-names: Maulucci
     given-names: Giuseppe
     orcid: "https://orcid.org/0000-0002-2154-319X"
     affiliation: "Università Cattolica del Sacro Cuore, Rome, Italy"
-title: "Where it binds and whether it binds: two distinct prediction tasks in protein–ligand modelling, tested on chemosensory receptors"
-year: 2026
