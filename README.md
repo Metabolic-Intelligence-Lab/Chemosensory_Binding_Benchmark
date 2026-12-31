@@ -82,8 +82,9 @@ tolerance rather than asserting it.
 ## Layout
 
 ```
-data/       54 tables: the curated panels, per-pose rescoring, AUROC tables,
-            enantiomer comparisons, vibrational-spectrum metrics, source metadata
+data/       49 tables and 5 companion notes: the curated panels, per-pose
+            rescoring, AUROC tables, enantiomer comparisons, harmonic spectra and
+            their metrics, source metadata
 scripts/    the analysis scripts, plus verifica_numeri.py (checks the paper against the data)
             and figure.py (redraws the figures from the data)
 figures/    main/ Figure1-4 and the graphical abstract, supplementary/ S1-S10
