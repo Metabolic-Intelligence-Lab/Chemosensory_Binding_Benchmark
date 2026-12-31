@@ -14,24 +14,39 @@ reported results for both.
 python3 scripts/verifica_numeri.py data
 ```
 
-This recomputes **120 of the values reported in the paper** directly from the tables in `data/`
-and prints `OK` or `XX` for each. At the time of submission all 120 agree. The script closes by
-reporting how it got there: 75 of the checks demand exact equality, 45 run against a tolerance
-that is declared per check, and the 120 checks cover 118 distinct quantities, the two remainders
-being quantities already verified elsewhere. Requires `pandas`, `numpy`, `scipy`, `statsmodels`
-and `scikit-learn`; no GPU and no structural data needed.
+This recomputes **130 of the values reported in the paper** directly from the tables in `data/`
+and prints `OK` or `XX` for each. At the time of submission all 130 agree. The script closes by
+reporting how it got there: 80 of the checks demand exact equality, 50 run against a tolerance
+that is declared per check, and the 130 checks cover 128 distinct quantities, the two remainders
+being quantities already verified elsewhere. The core needs only `pandas`, `numpy`, `scipy`,
+`statsmodels` and `scikit-learn`; no GPU and no structural data.
 
-Without the M2OR extract (see *Third-party data* below) five checks are skipped and the script
-reports 115.
+Ten of the 130 need the M2OR extract (see *Third-party data* below) and five need RDKit, which
+nothing else in the script uses. Without either, the script names what it is skipping and runs
+the rest: 120 checks without the extract, 125 without RDKit.
 
-Two quantities in the paper **cannot** be re-derived from these files, and the paper says so in
-the Methods: the 65% pass rate of the negative-control filter, and the corresponding count for
-OR1D2. Both depend on a row-level mapping of M2OR that was not preserved. What *is* reproducible
-is the independent reconstruction of the negatives from the public snapshot:
-`data/negativi_validazione.csv` lists 2,901 candidate pairs, and its `validata` column records
-that reconstruction, not the original filter, on the 1,639 pairs the snapshot could match;
-`data/negativi_usati_verifica.csv` traces the 440 negatives that enter the published AUROCs, and
-of the 297 that an independent reconstruction can check, 297 are confirmed and none contradicted.
+Every value reported in the paper can be re-derived from these files, with one exception that is
+a missing input rather than a missing step: the spectra of S10, below. In particular the
+negative-control filter, which an earlier version of this work described as irreproducible, is
+`scripts/filtro_negativi.py`. It applies the criterion of the Methods to the curated M2OR table:
+wild-type rows, grouped by gene name, with at least 8 actives and at least 25 non-responders give
+33 receptors and 2,901 candidate pairs, of which **2,162 pass, 74.5%**, and 11 of OR1D2's 74. The
+test that matters is that it passes **every one of the 440 negatives that carry the reported
+AUROCs**, which is what distinguishes the criterion actually applied from a plausible
+reconstruction of it. The earlier 65% and 10-of-74 are not reproduced by any reading of the
+curated table that also passes those 440, and the figures above are the ones the deposited
+criterion produces.
+
+One caveat travels with that rate: the curated table has one row per receptor-molecule pair, and
+2,127 of its 49,050 rows aggregate more than one study, so the criterion is applied to the union
+of a row's studies. The script also prints the restrictive reading, which requires every study of
+the row to show a response and gives 69.0%.
+
+`data/negativi_validazione.csv` lists the 2,901 candidate pairs; its `validata` column records a
+separate reconstruction against the public M2OR snapshot, not the filter, on the 1,639 pairs the
+snapshot could match. `data/negativi_usati_verifica.csv` traces the 440 negatives that enter the
+published AUROCs, and of the 297 that reconstruction can check, 297 are confirmed and none
+contradicted.
 
 ## Regenerate the figures
 
@@ -40,7 +55,10 @@ python3 scripts/figure.py data figures/main figures/supplementary
 ```
 
 This redraws Figures 1–4, the supplementary figures S1–S9 and the graphical abstract from the
-tables in `data/` alone. Each file it writes is byte-for-byte identical to the copy committed
+tables in `data/` alone. S3 has five panels, the fifth comparing per-receptor AUROC of the
+docking score against molecular weight alone and logP alone across the 30 receptors of the
+unmatched benchmark; it is drawn from `docking_benchmark30.csv` and the SMILES in
+`odoranti_molecole_descrittori.csv`, so it needs RDKit. Each file it writes is byte-for-byte identical to the copy committed
 here. Pass figure names to redraw a subset, for example `figure.py data figures/main
 figures/supplementary 3 S6`; a fourth path argument writes LZW-compressed TIFFs as well. The
 script also has an Italian mode for the working version of the manuscript; those files are not
@@ -75,13 +93,15 @@ environment.txt  resolved package versions of the analysis environment
 | `analisi_gnina.py` | regenerates the convolutional rescoring table of `rescoring_gnina.csv` from `rescoring_pose.csv` + `gnina_tutte.csv` |
 | `analisi_enantiomeri.py` | enantiomer test on the four co-folding criteria |
 | `ligandbased.py` | per-receptor AUROC of the ligand-based model, random and scaffold splits, from the matched pair lists |
+| `filtro_negativi.py` | applies the negative-control criterion to the curated M2OR table and prints the pass rate, overall and per receptor |
 | `controlli_spettrali.py` | regenerates the isospectrality line of `controlli_correttezza.csv`; `--check` exits 1 if the file has drifted from the data |
 | `figure.py` | redraws every figure except S10 from the tables in `data/` |
-| `verifica_numeri.py` | recomputes 120 published values and compares them |
+| `verifica_numeri.py` | recomputes 130 published values and compares them |
 
-Seven of the eleven run from the files committed here: `analisi_pannello.py`,
+Eight of the twelve run from the files committed here: `analisi_pannello.py`,
 `analisi_combinata.py`, `analisi_gnina.py`, `ligandbased.py`, `controlli_spettrali.py`,
-`figure.py` and `verifica_numeri.py`. The other four need inputs that are not distributed and
+`figure.py`, `verifica_numeri.py`, and `filtro_negativi.py`, which additionally needs the M2OR
+extract named below. The other four need inputs that are not distributed and
 would make the repository tens of gigabytes: `rmsd2.py`, `analisi_chai.py` and
 `analisi_enantiomeri.py` read the co-folding output directories (`boltz_results_*`, `.cif` files),
 and `analisi_affinita.py` reads the per-molecule docking output. Their results are in `data/` as
@@ -98,6 +118,10 @@ tables, and `verifica_numeri.py` checks those tables against the paper.
   olfactory receptors stand at 31.2% on 16 complexes.
 - Chai-1 was run **without ESM embeddings** (the module hung without returning an error), so its
   28.8% is a lower bound and the comparison does not rank the two models.
+- **Docking does not discriminate better than molecular mass alone.** Over the 30 receptors of
+  the unmatched benchmark the median per-receptor AUROC is 0.605 for the docking score, 0.611 for
+  molecular weight alone and 0.617 for Crippen logP alone; paired Wilcoxon against mass gives
+  p = 0.49. This is panel (e) of S3.
 - The ligand-based baseline is **below chance under a scaffold split**, not at chance: median
   AUROC 0.434 over 20 olfactory receptors and 0.426 over 17 taste receptors, against 0.652 and
   0.525 under a random split. The paired drop is the size of the analogue bias, and it is large:
@@ -118,8 +142,8 @@ tables, and `verifica_numeri.py` checks those tables against the paper.
 `data/m2or_coppie_recettore_odorante.csv`, the extract of 49,050 curated receptor–odorant pairs,
 is **not redistributed here**: the M2OR article is CC-BY but the licence of the data itself is not
 stated at source. Download the current version from
-[m2or.chemsensim.fr](https://m2or.chemsensim.fr) and place it in `data/` to restore the five
-skipped checks.
+[m2or.chemsensim.fr](https://m2or.chemsensim.fr) and place it in `data/` to restore the ten
+skipped checks and to run `filtro_negativi.py`.
 
 The other tables derive from, and should be cited alongside:
 the Protein Data Bank; the AlphaFold Protein Structure Database; M2OR (Lalis et al., *Nucleic

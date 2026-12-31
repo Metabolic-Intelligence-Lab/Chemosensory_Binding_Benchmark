@@ -405,6 +405,7 @@ chk("mediana 1-cos x10^11", round(1e11 * en.dcos_full_0_4000.median(), 2), 5.06,
 # La riga di controlli_correttezza.csv deve venire dai dati: e' quella che una volta
 # riportava "<= 1.4e-05" a mano, falso per arrotondamento.
 try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import controlli_spettrali
     atteso_txt = controlli_spettrali.frase(D)[0]
     cc = load("controlli_correttezza.csv")
@@ -519,5 +520,93 @@ chk("negativi usati, in disaccordo", int((rag & (val == False)).sum()), 0, 0)
 chk("negativi usati, senza righe nello snapshot", int((~rag).sum()), 143, 0)
 print("    ^ 297 confermati su 297 verificabili: dove il controllo e' possibile il filtro non")
 print("      sbaglia. I 143 sono un silenzio della fonte pubblica, non un dissenso.")
+
+# Il filtro stesso, rifatto dalla tabella curata. Richiede l'estratto M2OR, come i cinque
+# controlli della sezione 15: senza, questi tre si saltano insieme a quelli.
+print("=" * 70)
+print("16. IL FILTRO SUI NEGATIVI, RIFATTO DALLA TABELLA CURATA")
+print("=" * 70)
+if MO is not None:
+    import itertools as _it
+    _WT = MO[MO.receptor_variant == "WT"]
+    _c = _WT.groupby("receptor_gene").status.value_counts().unstack(fill_value=0)
+    for _k in ("active", "non_responsive"):
+        if _k not in _c:
+            _c[_k] = 0
+    _scelti = _c[(_c.active >= 8) & (_c.non_responsive >= 25)].index
+    _WT = _WT[_WT.receptor_gene.isin(_scelti)]
+    _neg = _WT[_WT.status == "non_responsive"]
+
+    def _ctx(_r):
+        return set(_it.product(str(_r.references_doi).split("|"),
+                               str(_r.assay_systems).split("|")))
+
+    _risp = {}
+    for _g, _sub in _WT[_WT.status == "active"].groupby("receptor_gene"):
+        _s = set()
+        for _r in _sub.itertuples():
+            _s |= _ctx(_r)
+        _risp[_g] = _s
+    _passa = pd.Series([bool(_ctx(_r) & _risp.get(_r.receptor_gene, set()))
+                        for _r in _neg.itertuples()], index=_neg.index)
+    chk("filtro: recettori selezionati", len(_scelti), 33, 0)
+    chk("filtro: coppie candidate", len(_neg), 2901, 0)
+    chk("filtro: tasso di validazione %", round(100 * _passa.mean(), 1), 74.5, 0.06)
+    chk("filtro: negativi validati per OR1D2",
+        int(_passa[_neg.receptor_gene.values == "OR1D2"].sum()), 11, 0)
+    # La prova che decide: il criterio rifatto deve far passare tutti i 440 usati a valle.
+    _usati = set(zip(AP.recettore, AP.negativo_key))
+    _e_usato = pd.Series([(r.receptor_gene, r.inchikey) in _usati
+                          for r in _neg.itertuples()], index=_neg.index)
+    chk("filtro: dei 440 usati, bocciati", int((_e_usato & ~_passa).sum()), 0, 0)
+else:
+    print("--  sezione 16: i cinque controlli sul filtro sono saltati (estratto M2OR assente).")
+
+# Il pannello (e) della S3: il docking contro i soli descrittori, dai punteggi per molecola.
+print("=" * 70)
+print("17. DOCKING CONTRO I SOLI DESCRITTORI (pannello S3e)")
+print("=" * 70)
+try:
+    from rdkit import Chem as _Chem, RDLogger as _RDL
+    from rdkit.Chem import Crippen as _Cr, Descriptors as _De
+    _RDL.DisableLog("rdApp.*")
+except ImportError:
+    _Chem = None
+    print("--  sezione 17: i cinque controlli sono saltati, manca rdkit.")
+    print("    Massa e logP si ricavano dagli SMILES e servono solo qui: il resto dello")
+    print("    script gira con pandas, numpy, scipy, statsmodels e scikit-learn.")
+
+
+def _desc(_k):
+    _s = _smi.get(_k)
+    _m = _Chem.MolFromSmiles(_s) if isinstance(_s, str) else None
+    return (np.nan, np.nan) if _m is None else (_De.MolWt(_m), _Cr.MolLogP(_m))
+
+
+if _Chem is not None:
+    _B = load("docking_benchmark30.csv").dropna(subset=["score"])
+    _O = load("odoranti_molecole_descrittori.csv").set_index("mol_key")
+    _smi = _O.isomeric_smiles.to_dict()
+    _calc = {_k: _desc(_k) for _k in _B.molecule_key.unique()}
+    _B = _B.assign(y=(_B.status == "active").astype(int),
+                   mw=[_calc[_k][0] for _k in _B.molecule_key],
+                   clogp=[_calc[_k][1] for _k in _B.molecule_key])
+    _righe = []
+    for _rec, _g in _B.groupby("receptor"):
+        if _g.y.nunique() < 2:
+            continue
+        _d = {"docking": roc_auc_score(_g.y, -_g.score)}
+        for _c in ("mw", "clogp"):
+            _h = _g.dropna(subset=[_c])
+            _d[_c] = roc_auc_score(_h.y, _h[_c]) if _h.y.nunique() == 2 else np.nan
+        _righe.append(_d)
+    _R = pd.DataFrame(_righe).dropna()
+    chk("S3e: recettori", len(_R), 30, 0)
+    chk("S3e: mediana docking", round(_R.docking.median(), 3), 0.605, 0.0006)
+    chk("S3e: mediana sola massa", round(_R.mw.median(), 3), 0.611, 0.0006)
+    chk("S3e: mediana solo logP", round(_R.clogp.median(), 3), 0.617, 0.0006)
+    chk("S3e: Wilcoxon docking contro massa",
+        round(stats.wilcoxon(_R.docking, _R.mw).pvalue, 3), 0.490, 0.0006)
+    print("    ^ il docking non distingue meglio della sola massa molecolare.")
 
 riepilogo_controlli()

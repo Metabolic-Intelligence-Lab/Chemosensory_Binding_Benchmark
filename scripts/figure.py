@@ -578,9 +578,10 @@ def figura4(D, lingua):
 
 # ------------------------------------------------------------------ figura 3
 
-# il 65% e' il tasso di superamento del filtro sui negativi olfattivi: i Metodi
-# dichiarano che non e' ricalcolabile dai file depositati
-QUOTA_VERIFICATI = 65
+# il tasso di superamento del filtro sui negativi olfattivi. Si ricalcola con
+# filtro_negativi.py, che pero' ha bisogno dell'estratto M2OR, non ridistribuito:
+# qui resta una costante perche' la figura deve potersi disegnare senza quel file.
+QUOTA_VERIFICATI = 74.5
 COPPIE_NON_RESPONSIVE = 2901
 NON_AGONISTI_GUSTO = 4359
 
@@ -1324,15 +1325,60 @@ def figuraS9(D, lingua="it"):
 # stesso insieme di negativi non distribuito del tasso di validazione del 65%, e
 # qui non viene inventato: restano i quattro pannelli che i dati reggono.
 
+def auroc_contro_descrittori(D):
+    """AUROC per recettore del punteggio di docking contro i soli descrittori.
+
+    Il pannello che questa funzione alimenta era stato ritirato perche' si riteneva che i
+    punteggi per molecola non fossero depositati. Lo sono: `docking_benchmark30.csv` porta
+    i 2.282 punteggi per molecola dei 30 recettori del benchmark con controlli non appaiati,
+    e massa e logP si ricavano dagli SMILES di `odoranti_molecole_descrittori.csv`.
+    """
+    from rdkit import Chem, RDLogger
+    from rdkit.Chem import Crippen, Descriptors
+    from sklearn.metrics import roc_auc_score
+    RDLogger.DisableLog("rdApp.*")
+
+    B = load(D, "docking_benchmark30.csv").dropna(subset=["score"])
+    O = load(D, "odoranti_molecole_descrittori.csv").set_index("mol_key")
+    smiles = O.isomeric_smiles.to_dict()
+
+    def descrittori(chiave):
+        s = smiles.get(chiave)
+        m = Chem.MolFromSmiles(s) if isinstance(s, str) else None
+        if m is None:
+            return np.nan, np.nan
+        return Descriptors.MolWt(m), Crippen.MolLogP(m)
+
+    calcolati = {k: descrittori(k) for k in B.molecule_key.unique()}
+    B = B.assign(
+        y=(B.status == "active").astype(int),
+        mw=[calcolati[k][0] for k in B.molecule_key],
+        clogp=[calcolati[k][1] for k in B.molecule_key],
+    )
+
+    righe = []
+    for rec, g in B.groupby("receptor"):
+        if g.y.nunique() < 2:
+            continue
+        riga = {"recettore": rec, "n": len(g),
+                "docking": roc_auc_score(g.y, -g.score)}
+        for c in ("mw", "clogp"):
+            h = g.dropna(subset=[c])
+            riga[c] = roc_auc_score(h.y, h[c]) if h.y.nunique() == 2 else np.nan
+        righe.append(riga)
+    return pd.DataFrame(righe).dropna()
+
+
 def figuraS3(D, lingua="it"):
     V = load(D, "validazione_docking_OR51E2.csv")
     V = V[V.sistema.str.contains("OR51E2")]
     T = load(D, "tasca_OR51E2_AF_vs_cryoEM.csv").sort_values("RMSD_tutti_atomi_A")
     E = load(D, "enantiomeri_docking_vs_esperimento.csv")
 
-    fig = plt.figure(figsize=(13.2, 10.4), dpi=170)
-    gs = GridSpec(2, 2, figure=fig, left=0.095, right=0.975, top=0.915,
-                  bottom=0.085, hspace=0.46, wspace=0.34)
+    fig = plt.figure(figsize=(13.2, 16.6), dpi=170)
+    gs = GridSpec(3, 2, figure=fig, left=0.095, right=0.975, top=0.946,
+                  bottom=0.052, hspace=0.30, wspace=0.34,
+                  height_ratios=[1.0, 1.0, 1.72])
 
     # (a) la posa si riproduce solo nella struttura sperimentale
     ax = fig.add_subplot(gs[0, 0])
@@ -1407,10 +1453,48 @@ def figuraS3(D, lingua="it"):
                   fontsize=14, loc="left", pad=12)
     pulisci(axd)
 
-    lettera(fig, 0.012, 0.955, "a")
-    lettera(fig, 0.520, 0.955, "b")
-    lettera(fig, 0.012, 0.475, "c")
-    lettera(fig, 0.520, 0.475, "d")
+    # (e) il punteggio di docking contro i soli descrittori, recettore per recettore
+    axe = fig.add_subplot(gs[2, :])
+    R = auroc_contro_descrittori(D)
+    R = R.sort_values("docking").reset_index(drop=True)
+    y = range(len(R))
+    serie = [("docking", BLU, "o", "punteggio di docking"),
+             ("mw", ARANCIO_SCURO, "s", "sola massa molecolare"),
+             ("clogp", VERDE_SCURO, "^", "solo logP (Crippen)")]
+    axe.axvline(0.5, color=GRIGIO, ls=":", lw=1.8, zorder=1)
+    axe.text(0.504, len(R) - 0.5, "caso", color=GRIGIO, fontsize=11.5, va="top")
+    for i in y:
+        v = [R.loc[i, c] for c, _, _, _ in serie]
+        axe.plot([min(v), max(v)], [i, i], color=GRIGIO_BARRA, lw=1.6,
+                 zorder=2, solid_capstyle="round")
+    for col, colore, marcatore, etichetta in serie:
+        axe.scatter(R[col], list(y), s=58, color=colore, marker=marcatore,
+                    linewidths=0.9, edgecolors="white", zorder=3, label=etichetta)
+    axe.set_yticks(list(y))
+    axe.set_yticklabels(R.recettore, fontsize=10.5)
+    axe.set_ylim(-0.7, len(R) - 0.3)
+    basso = min(R[c].min() for c, _, _, _ in serie)
+    alto = max(R[c].max() for c, _, _, _ in serie)
+    axe.set_xlim(basso - 0.025, alto + 0.025)
+    axe.set_xlabel("AUROC per recettore", fontsize=13)
+    mediane = {c: R[c].median() for c, _, _, _ in serie}
+    pmw = stats.wilcoxon(R.docking, R.mw).pvalue
+    plp = stats.wilcoxon(R.docking, R.clogp).pvalue
+    axe.set_title(
+        f"Il docking non distingue meglio della sola massa, su {len(R)} recettori\n"
+        f"mediane: docking {num(mediane['docking'], lingua, 3)}, "
+        f"massa {num(mediane['mw'], lingua, 3)}, logP {num(mediane['clogp'], lingua, 3)}  |  "
+        f"Wilcoxon appaiato docking contro massa p = {num(pmw, lingua, 2)}, "
+        f"contro logP p = {num(plp, lingua, 2)}",
+        fontsize=13.5, loc="left", pad=12)
+    axe.legend(loc="lower right", fontsize=11.5, frameon=False, handletextpad=0.35)
+    pulisci(axe)
+
+    lettera(fig, 0.012, 0.967, "a")
+    lettera(fig, 0.520, 0.967, "b")
+    lettera(fig, 0.012, 0.686, "c")
+    lettera(fig, 0.520, 0.686, "d")
+    lettera(fig, 0.012, 0.404, "e")
     return fig
 
 
