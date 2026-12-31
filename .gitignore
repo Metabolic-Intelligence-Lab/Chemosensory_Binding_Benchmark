@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Dato di terze parti, licenza non dichiarata alla fonte: non va ridistribuito.
+data/m2or_coppie_recettore_odorante.csv

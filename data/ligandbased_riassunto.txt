@@ -1,0 +1,12 @@
+olfatto: 20 recettori, 440 coppie, 880 molecole
+  casuale  mediana 0.652  n = 20  sopra 0,6 13/20  Wilcoxon contro 0,5 p = 0.001
+  scaffold mediana 0.434  n = 20  sopra 0,6 4/20  Wilcoxon contro 0,5 p = 0.216
+  appaiato casuale meno scaffold: mediana +0.193  p = 0.0000  n = 20
+  primi tre sotto split per scaffold: MOR139-1 0.891, OR5K1 0.886, MOR41-1 0.696
+gusto: 17 recettori, 391 coppie, 782 molecole
+  casuale  mediana 0.525  n = 17  sopra 0,6 3/17  Wilcoxon contro 0,5 p = 0.190
+  scaffold mediana 0.426  n = 17  sopra 0,6 2/17  Wilcoxon contro 0,5 p = 0.071
+  appaiato casuale meno scaffold: mediana +0.053  p = 0.0021  n = 17
+  primi tre sotto split per scaffold: TAS2R2144 0.715, TAS2R7 0.680, TAS2R2121 0.565
+
+Mann-Whitney olfatto contro gusto, split per scaffold: p = 0.915

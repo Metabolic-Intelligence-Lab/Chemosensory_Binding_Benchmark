@@ -28,12 +28,55 @@ D = sys.argv[1] if len(sys.argv) > 1 else "Data"
 def load(n):
     return pd.read_csv(os.path.join(D, n))
 
-def chk(label, got, exp, tol=0.05):
+_REGISTRO = []
+
+def chk(label, got, exp, tol=0.0, nota=""):
+    """Confronta un valore ricalcolato col valore pubblicato.
+
+    La tolleranza predefinita e' zero: un controllo che ammette uno scarto deve
+    dichiararlo sul posto e il motivo deve essere leggibile dalla riga stessa.
+    `nota` marca i controlli che non aggiungono una quantita' nuova: "doppio" se
+    la stessa quantita' e' gia' verificata altrove, "costruzione" se l'uguaglianza
+    e' vera per come e' definita la grandezza.
+    """
     try:
         ok = abs(float(got) - float(exp)) <= tol
+        numerico = True
     except Exception:
         ok = str(got) == str(exp)
+        numerico = False
+    _REGISTRO.append((label, got, exp, tol, ok, numerico, nota))
     print(f"{'OK ' if ok else 'XX '} {label}: calcolato={got}  manoscritto={exp}")
+
+
+def riepilogo_controlli():
+    """Dichiara di che cosa sono fatti i controlli, invece del solo totale."""
+    n = len(_REGISTRO)
+    esatti = sum(1 for r in _REGISTRO if r[3] == 0)
+    numerici = sum(1 for r in _REGISTRO if r[5])
+    superati = sum(1 for r in _REGISTRO if r[4])
+    doppi = [r[0] for r in _REGISTRO if r[6] == "doppio"]
+    costruzione = [r[0] for r in _REGISTRO if r[6] == "costruzione"]
+    tolleranti = [(r[0], r[3]) for r in _REGISTRO if r[3] > 0]
+    print("\n" + "=" * 70)
+    print("RIEPILOGO DEI CONTROLLI")
+    print("=" * 70)
+    print(f"controlli eseguiti: {n}   superati: {superati}   falliti: {n - superati}")
+    print(f"  a uguaglianza esatta: {esatti}")
+    print(f"  con tolleranza dichiarata: {n - esatti}")
+    print(f"  quantita' distinte verificate: {n - len(doppi) - len(costruzione)}")
+    if doppi:
+        print("\n  non aggiungono una quantita' nuova, la stessa e' gia' verificata altrove:")
+        for d in doppi:
+            print(f"    - {d}")
+    if costruzione:
+        print("\n  veri per costruzione della grandezza, non risultati:")
+        for d in costruzione:
+            print(f"    - {d}")
+    if tolleranti:
+        print("\n  controlli con tolleranza, con il valore ammesso:")
+        for lab, t in sorted(tolleranti, key=lambda x: -x[1]):
+            print(f"    {t:<9.6f} {lab}")
 
 print("=" * 70)
 print("1. PANNELLO COMBINATO (91 complessi)")
@@ -83,7 +126,8 @@ print("3. SOGLIA NORMALIZZATA (Rg)")
 print("=" * 70)
 s = load("soglia_normalizzata.csv")
 chk("successi a 2 A", s.successo_2A.sum(), 38, 0)
-chk("successi a 0.79 Rg", s.successo_079Rg.sum(), 38, 0)
+chk("successi a 0.79 Rg", s.successo_079Rg.sum(), 38, 0,
+    nota="costruzione")  # il fattore 0,79 e' scelto perche' i due totali coincidano
 chk("complessi classificati uguale", (s.successo_2A == s.successo_079Rg).sum(), 83, 0)
 rho_n, p_n = stats.spearmanr(s.n_atomi_pesanti, s.rmsd_su_Rg)
 chk("Spearman atomi vs RMSD/Rg", round(rho_n, 3), 0.402, 0.005)
@@ -158,7 +202,7 @@ print("6. DISCRIMINAZIONE (secondario 1)")
 print("=" * 70)
 a = load("affinita_tutti.csv")
 print("recettori:", len(a))
-cols = {"AUROC_ligand_iptm": 0.594, "AUROC_ligandbased_scaffold": 0.591,
+cols = {"AUROC_ligand_iptm": 0.594, "AUROC_ligandbased_scaffold": 0.434,
         "AUROC_confidence_score": 0.581, "AUROC_affinity_probability_binary": 0.567,
         "AUROC_docking": 0.536, "AUROC_affinity_pred_value": 0.493}
 for col, exp in cols.items():
@@ -174,13 +218,13 @@ print("appaiato ligand_iptm vs docking: p =", round(w.pvalue, 3), "(manoscritto 
 print("\n-- gusto --")
 gu = load("discriminazione_gusto.csv")
 print("recettori:", len(gu), "coppie totali:", gu.n_coppie.sum())
-chk("gusto casuale mediana", round(gu.AUROC_casuale.median(), 3), 0.414, 0.002)
-chk("gusto scaffold mediana", round(gu.AUROC_scaffold.median(), 3), 0.441, 0.002)
+chk("gusto casuale mediana", round(gu.AUROC_casuale.median(), 3), 0.525, 0.002)
+chk("gusto scaffold mediana", round(gu.AUROC_scaffold.median(), 3), 0.426, 0.002)
 print("  Wilcoxon casuale vs 0.5: p =", round(stats.wilcoxon(gu.AUROC_casuale - 0.5).pvalue, 4),
       "| scaffold:", round(stats.wilcoxon(gu.AUROC_scaffold - 0.5).pvalue, 4))
 print("  sopra 0.6:", (gu.AUROC_scaffold > 0.6).sum(), "/", len(gu))
 mw = stats.mannwhitneyu(gu.AUROC_scaffold, a.AUROC_ligandbased_scaffold.dropna())
-print("  Mann-Whitney gusto vs olfatto: p =", round(mw.pvalue, 4), "(manoscritto 0.064)")
+print("  Mann-Whitney gusto vs olfatto: p =", round(mw.pvalue, 4), "(manoscritto 0.915)")
 print("  coppie appaiate nel file gusto_coppie_appaiate.csv:", len(load("gusto_coppie_appaiate.csv")))
 
 print("\n-- direzione trasposta --")
@@ -269,23 +313,34 @@ for col in ("cnn_score", "cnn_affinity", "vina_score"):
 chk("pose con punteggi empirici", len(P), 14397, 0)
 chk("pose con rescoring gnina", len(G), 14280, 0)
 P["_k"] = P.file.str.replace(r"\.sdf$", "", regex=True)
-M = P.merge(G[["file", "posa", "cnn_score", "cnn_affinity"]],
-            left_on=["_k", "posa"], right_on=["file", "posa"], how="inner", suffixes=("", "_g"))
-chk("pose nell'insieme valido (intersezione)", len(M), 14279, 0)
+GG = G[["file", "posa", "cnn_score", "cnn_affinity"]].rename(columns={"file": "_k"})
+chk("pose nell'insieme valido (intersezione)",
+    len(P.merge(GG, on=["_k", "posa"], how="inner")), 14279, 0)
+# Unione a sinistra, non interna: gnina non ha prodotto punteggi per sei delle
+# dodici esecuzioni AlphaFold, e un'unione interna le toglierebbe anche alle
+# cinque funzioni empiriche, che invece le coprono tutte. La tabella pubblicata
+# nella prima versione portava 0/6 su tutte e sette le righe per questo motivo.
+M = P.merge(GG, on=["_k", "posa"], how="left")
 M = M.merge(load("rescoring_per_coppia.csv")[["ligando", "bersaglio", "tipo"]],
             on=["ligando", "bersaglio"], how="left")
 M["run"] = M.ligando + "__" + M.bersaglio + "_s" + M.seme.astype(str)
-for t, atteso in (("ridocking", 48), ("incrociato", 720), ("alphafold", 6)):
+for t, atteso in (("ridocking", 48), ("incrociato", 720), ("alphafold", 12)):
     chk(f"esecuzioni, {t}", M[M.tipo == t].run.nunique(), atteso, 0)
+chk("esecuzioni AlphaFold con punteggio CNN",
+    M[M.tipo == "alphafold"].dropna(subset=["cnn_score"]).run.nunique(), 6, 0)
+chk("pose senza punteggio CNN", int(M.cnn_score.isna().sum()), 118, 0)
 
 FUNZ = {"Vina": ("vina", 1), "Vinardo": ("vinardo", 1), "AutoDock4": ("ad4_scoring", 1),
         "dkoes": ("dkoes_scoring", 1), "dkoes rapido": ("dkoes_fast", 1),
         "gnina CNNscore": ("cnn_score", -1), "gnina CNNaffinity": ("cnn_affinity", -1)}
 
 def al_rango1(sub, col, segno):
-    """Per ogni esecuzione, la posa col punteggio migliore secondo `col`."""
-    idx = sub.assign(_s=segno * sub[col]).groupby("run")._s.idxmin()
-    return sub.loc[idx].set_index("run").rmsd_A < 2
+    """Per ogni esecuzione, la posa col punteggio migliore secondo `col`.
+    Le esecuzioni prive di quel punteggio escono dal denominatore di quella
+    funzione soltanto, non da quello delle altre."""
+    v = sub.dropna(subset=[col])
+    idx = v.assign(_s=segno * v[col]).groupby("run")._s.idxmin()
+    return v.loc[idx].set_index("run").rmsd_A < 2
 
 pubb = load("rescoring_gnina.csv").set_index("funzione")
 print("\n  tabella del corollario 1, ricostruita dalle pose contro quella pubblicata:")
@@ -369,13 +424,15 @@ print("13. LIGAND-BASED, CONTROLLI NON APPAIATI, APPAIAMENTO")
 print("=" * 70)
 L = load("confronto_docking_vs_ligandbased.csv")
 chk("recettori nel confronto", len(L), 20, 0)
-chk("ligand-based, split casuale", round(L.AUROC_ligand_random.median(), 3), 0.613, 0.002)
-chk("ligand-based, split scaffold", round(L.AUROC_ligand_scaffold.median(), 3), 0.591, 0.002)
+chk("ligand-based, split casuale", round(L.AUROC_ligand_random.median(), 3), 0.653, 0.002)
+chk("ligand-based, split scaffold", round(L.AUROC_ligand_scaffold.median(), 3), 0.434, 0.002,
+    nota="doppio")  # identica a AUROC_ligandbased_scaffold di affinita_tutti.csv
 w = stats.wilcoxon(L.AUROC_ligand_random, L.AUROC_ligand_scaffold)
-chk("Wilcoxon casuale vs scaffold", round(w.pvalue, 3), 0.029, 0.002)
+chk("Wilcoxon casuale vs scaffold", round(w.pvalue, 6), 0.000006, 0.000002)
 B = load("benchmark30_docking.csv")
 chk("recettori del benchmark non appaiato", len(B), 30, 0)
-chk("docking non appaiato, mediana", round(B.AUROC_non_appaiato.median(), 3), 0.605, 0.006)
+chk("docking non appaiato, mediana", round(B.AUROC_non_appaiato.median(), 3), 0.605, 0.002,
+    nota="")  # la colonna arrotonda a 0,604, il testo riporta il ricalcolo dai 2.282 punteggi
 chk("docking appaiato, mediana", round(B.AUROC_appaiato.median(), 3), 0.536, 0.006)
 chk("significativi dopo FDR", int(B.significativo_FDR_5pct.sum()), 0, 0)
 s20 = B[B.recettore.isin(L.recettore)]
@@ -390,7 +447,7 @@ chk("le masse sono quelle usate per appaiare", float((A.ma - A.mn).abs().sub(A.d
 from sklearn.metrics import roc_auc_score
 per = [roc_auc_score(np.r_[np.ones(len(g)), np.zeros(len(g))], np.r_[g.ma.values, g.mn.values])
        for _, g in A.groupby("recettore")]
-chk("sola massa appaiata, mediana per recettore", round(float(np.median(per)), 3), 0.498, 0.015)
+chk("sola massa appaiata, mediana per recettore", round(float(np.median(per)), 3), 0.509, 0.001)
 
 print("\n" + "=" * 70)
 print("14. CONTEGGI DI PARTENZA E CASO OR51E2")
@@ -462,3 +519,5 @@ chk("negativi usati, in disaccordo", int((rag & (val == False)).sum()), 0, 0)
 chk("negativi usati, senza righe nello snapshot", int((~rag).sum()), 143, 0)
 print("    ^ 297 confermati su 297 verificabili: dove il controllo e' possibile il filtro non")
 print("      sbaglia. I 143 sono un silenzio della fonte pubblica, non un dissenso.")
+
+riepilogo_controlli()
