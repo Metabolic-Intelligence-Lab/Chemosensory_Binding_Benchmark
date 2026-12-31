@@ -1,5 +1,13 @@
 # Where it binds and whether it binds
 
+## In brief
+
+Drug and odour research relies on software that predicts how a molecule attaches to a protein. That covers two separate questions: *where* the molecule sits, and *whether* it binds at all. This project tests them separately on the receptors we use to smell and taste, and shows that they are different problems, with different difficulty.
+
+A project of the [Metabolic Intelligence Lab](https://github.com/Metabolic-Intelligence-Lab), Università Cattolica del Sacro Cuore, Rome.
+
+## The study
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25840859.svg)](https://doi.org/10.5281/zenodo.25840859)
 
 Data, analysis scripts and figures for *"Where it binds and whether it binds: two distinct
