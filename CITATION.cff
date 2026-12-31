@@ -6,6 +6,14 @@ version: 1.0.0
 date-released: 2026-12-31
 license: MIT
 repository-code: "https://github.com/Metabolic-Intelligence-Lab/Chemosensory_Binding_Benchmark"
+doi: "10.5281/zenodo.25840858"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25840859"
+    description: "Archived release v1.0.0, the state cited by the paper"
+  - type: doi
+    value: "10.5281/zenodo.25840858"
+    description: "Concept DOI, resolving to all versions"
 abstract: >-
   Tables, figures and analysis scripts behind a benchmark that separates pose
   placement from binder/non-binder discrimination on 91 chemosensory

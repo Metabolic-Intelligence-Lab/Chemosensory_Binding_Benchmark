@@ -1,5 +1,7 @@
 # Where it binds and whether it binds
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25840859.svg)](https://doi.org/10.5281/zenodo.25840859)
+
 Data, analysis scripts and figures for *"Where it binds and whether it binds: two distinct
 prediction tasks in protein–ligand modelling, tested on chemosensory receptors"* (G. Maulucci).
 
@@ -165,3 +167,13 @@ D1179) as distributed with BitterMatch (Margulis et al., *J. Cheminform.* 2022, 
 
 Code in `scripts/` under the MIT licence (`LICENSE`). Tables in `data/` and figures under
 CC-BY-4.0 (`LICENSE-DATA`), excluding third-party material, which keeps its own terms.
+
+## How to cite the deposit
+
+This release is archived at Zenodo. Cite the version DOI when you need the exact state behind a
+reported number, and the concept DOI when you mean the deposit whatever its latest version:
+
+- version (v1.0.0): [10.5281/zenodo.25840859](https://doi.org/10.5281/zenodo.25840859)
+- all versions: [10.5281/zenodo.25840858](https://doi.org/10.5281/zenodo.25840858)
+
+The scripts are MIT, the data tables CC-BY-4.0; `LICENSE` and `LICENSE-DATA` carry the two texts.
